@@ -4,6 +4,179 @@
   "updated": "2026-12-09",
   "entries": [
     {
+      "id": "acmart",
+      "category": "journals",
+      "name": {
+        "fr": "ACM (acmart)",
+        "en": "ACM (acmart)"
+      },
+      "publisher": "ACM",
+      "description": {
+        "fr": "Article ACM avec la classe acmart, mise en page sigconf. Fonctionne hors ligne.",
+        "en": "An ACM paper with the acmart class, sigconf layout. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://www.acm.org/publications/proceedings-template",
+      "skeleton": "acmart",
+      "urlToCheck": true
+    },
+    {
+      "id": "ieeetran",
+      "category": "journals",
+      "name": {
+        "fr": "IEEE (IEEEtran)",
+        "en": "IEEE (IEEEtran)"
+      },
+      "publisher": "IEEE",
+      "description": {
+        "fr": "Article de conférence IEEE avec la classe IEEEtran. Fonctionne hors ligne.",
+        "en": "An IEEE conference paper with the IEEEtran class. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://www.ieee.org/conferences/publishing/templates.html",
+      "skeleton": "ieeetran",
+      "urlToCheck": true
+    },
+    {
+      "id": "elsarticle",
+      "category": "journals",
+      "name": {
+        "fr": "Elsevier (elsarticle)",
+        "en": "Elsevier (elsarticle)"
+      },
+      "publisher": "Elsevier",
+      "description": {
+        "fr": "Article de revue Elsevier avec la classe elsarticle. Fonctionne hors ligne.",
+        "en": "An Elsevier journal article with the elsarticle class. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions",
+      "skeleton": "elsarticle"
+    },
+    {
+      "id": "llncs",
+      "category": "conferences",
+      "name": {
+        "fr": "Springer LNCS (llncs)",
+        "en": "Springer LNCS (llncs)"
+      },
+      "publisher": "Springer",
+      "description": {
+        "fr": "Article de conférence Springer LNCS avec la classe llncs. Fonctionne hors ligne.",
+        "en": "A Springer LNCS conference paper with the llncs class. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://link.springer.com/series/558/information-for-authors-and-editors",
+      "skeleton": "llncs",
+      "urlToCheck": true
+    },
+    {
+      "id": "revtex",
+      "category": "journals",
+      "name": {
+        "fr": "APS (REVTeX 4.2)",
+        "en": "APS (REVTeX 4.2)"
+      },
+      "publisher": "American Physical Society",
+      "description": {
+        "fr": "Article de revue APS (Physical Review) avec la classe revtex4-2. Fonctionne hors ligne.",
+        "en": "An APS (Physical Review) article with the revtex4-2 class. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://journals.aps.org/revtex",
+      "skeleton": "revtex",
+      "urlToCheck": true
+    },
+    {
+      "id": "amsart",
+      "category": "journals",
+      "name": {
+        "fr": "AMS (amsart)",
+        "en": "AMS (amsart)"
+      },
+      "publisher": "American Mathematical Society",
+      "description": {
+        "fr": "Article de mathématiques avec la classe amsart, avec théorème et preuve. Fonctionne hors ligne.",
+        "en": "A mathematics article with the amsart class, with a theorem and a proof. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://www.ams.org/arc/resources/amslatex-about.html",
+      "skeleton": "amsart",
+      "urlToCheck": true
+    },
+    {
+      "id": "jmlr-pmlr",
+      "category": "conferences",
+      "name": {
+        "fr": "JMLR / PMLR",
+        "en": "JMLR / PMLR"
+      },
+      "publisher": "Journal of Machine Learning Research",
+      "description": {
+        "fr": "Article pour les comptes rendus PMLR (L4DC, COLT…) avec la classe jmlr. Fonctionne hors ligne.",
+        "en": "A paper for PMLR proceedings (L4DC, COLT…) with the jmlr class. Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://proceedings.mlr.press/spec.html",
+      "skeleton": "jmlr-pmlr"
+    },
+    {
+      "id": "thesis",
+      "category": "theses",
+      "name": {
+        "fr": "Thèse (générique)",
+        "en": "Thesis (generic)"
+      },
+      "publisher": "Overdesk",
+      "description": {
+        "fr": "Squelette Overdesk, libre d’usage : chapitres, bibliographie et annexe, avec la classe memoir (LPPL). Fonctionne hors ligne.",
+        "en": "An Overdesk skeleton, free to use: chapters, bibliography and appendix, with the memoir class (LPPL). Works offline."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://ctan.org/pkg/memoir",
+      "skeleton": "thesis"
+    },
+    {
       "id": "beamer",
       "category": "talks",
       "name": {
@@ -18,8 +191,7 @@
       "kind": "skeleton",
       "licence": {
         "name": "LPPL 1.3c",
-        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
-        "redistributable": true
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/"
       },
       "officialPage": "https://ctan.org/pkg/beamer",
       "skeleton": "beamer"
@@ -39,12 +211,240 @@
       "kind": "skeleton",
       "licence": {
         "name": "LPPL 1.3c",
-        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
-        "redistributable": true
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/"
       },
       "officialPage": "https://ctan.org/pkg/koma-script",
-      "skeleton": "letter",
-      "urlToCheck": true
+      "skeleton": "letter"
+    },
+    {
+      "id": "neurips",
+      "category": "conferences",
+      "name": {
+        "fr": "NeurIPS",
+        "en": "NeurIPS"
+      },
+      "publisher": "Neural Information Processing Systems Foundation",
+      "description": {
+        "fr": "Kit officiel des auteurs de NeurIPS, téléchargé depuis le site de la conférence.",
+        "en": "The official NeurIPS author kit, downloaded from the conference site."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://neurips.cc/Conferences/2026/CallForPapers",
+      "year": 2026,
+      "pageLimit": {
+        "pages": 9,
+        "year": 2026,
+        "source": "https://neurips.cc/Conferences/2026/MainTrackHandbook",
+        "note": {
+          "fr": "texte principal ; références et annexes à part, voir le site",
+          "en": "main text; references and appendices apart, see the site"
+        }
+      },
+      "download": {
+        "url": "https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip",
+        "format": "zip",
+        "sizeBytes": 20259,
+        "sha256": "82473931e3ef710fcd3f4a8cd4119b9de32e56825f90f9e5a6d55f2d01b817d9"
+      }
+    },
+    {
+      "id": "icml",
+      "category": "conferences",
+      "name": {
+        "fr": "ICML",
+        "en": "ICML"
+      },
+      "publisher": "International Machine Learning Society",
+      "description": {
+        "fr": "Kit officiel des auteurs d’ICML, téléchargé depuis le site de la conférence.",
+        "en": "The official ICML author kit, downloaded from the conference site."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://icml.cc/Conferences/2026/AuthorInstructions",
+      "year": 2026,
+      "pageLimit": {
+        "pages": 8,
+        "year": 2026,
+        "source": "https://icml.cc/Conferences/2026/AuthorInstructions",
+        "note": {
+          "fr": "texte principal ; références et annexes à part, voir le site",
+          "en": "main text; references and appendices apart, see the site"
+        }
+      },
+      "download": {
+        "url": "https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip",
+        "format": "zip",
+        "sizeBytes": 228368,
+        "sha256": "8b29290f5828e176debb57ea9cc00252502973d55ea561a2f18a7f0a326bfc6c"
+      }
+    },
+    {
+      "id": "iclr",
+      "category": "conferences",
+      "name": {
+        "fr": "ICLR",
+        "en": "ICLR"
+      },
+      "publisher": "ICLR",
+      "description": {
+        "fr": "Modèle officiel d’ICLR (dépôt public de la conférence).",
+        "en": "The official ICLR template (the conference’s public repository)."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://github.com/ICLR/Master-Template",
+      "year": 2026,
+      "pageLimit": {
+        "pages": 9,
+        "year": 2026,
+        "source": "https://iclr.cc/Conferences/2026/AuthorGuide",
+        "note": {
+          "fr": "texte principal ; références et annexes à part, voir le site",
+          "en": "main text; references and appendices apart, see the site"
+        }
+      },
+      "download": {
+        "url": "https://github.com/ICLR/Master-Template/raw/master/iclr2026.zip",
+        "format": "zip",
+        "sizeBytes": 241296,
+        "sha256": "b6d63b29992e153f804bb6d170c57db156c011b5bedf96a9f31d58813b909acf"
+      }
+    },
+    {
+      "id": "pmlr-conf",
+      "category": "conferences",
+      "name": {
+        "fr": "PMLR (L4DC, COLT…)",
+        "en": "PMLR (L4DC, COLT…)"
+      },
+      "publisher": "Proceedings of Machine Learning Research",
+      "description": {
+        "fr": "Kit des actes PMLR pour L4DC, COLT et d’autres ; chaque volume publie ses consignes.",
+        "en": "The PMLR proceedings kit for L4DC, COLT and others; each volume publishes its own instructions."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://proceedings.mlr.press/spec.html",
+      "year": 2025,
+      "download": {
+        "url": null,
+        "format": "zip"
+      }
+    },
+    {
+      "id": "acl",
+      "category": "conferences",
+      "name": {
+        "fr": "ACL / ARR",
+        "en": "ACL / ARR"
+      },
+      "publisher": "Association for Computational Linguistics",
+      "description": {
+        "fr": "Fichiers de style officiels d’ACL et d’ARR (dépôt public acl-org/acl-style-files).",
+        "en": "The official ACL and ARR style files (the public acl-org/acl-style-files repository)."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://github.com/acl-org/acl-style-files",
+      "year": 2026,
+      "pageLimit": {
+        "pages": 8,
+        "year": 2026,
+        "source": "https://2026.aclweb.org/calls/main_conference_papers/",
+        "note": {
+          "fr": "texte principal ; références et annexes à part, voir le site",
+          "en": "main text; references and appendices apart, see the site"
+        }
+      },
+      "download": {
+        "url": "https://github.com/acl-org/acl-style-files/archive/d5adc823ff0f80f98c80405ca0ab66c68e684409.zip",
+        "format": "zip"
+      }
+    },
+    {
+      "id": "cvpr",
+      "category": "conferences",
+      "name": {
+        "fr": "CVPR",
+        "en": "CVPR"
+      },
+      "publisher": "IEEE / CVF",
+      "description": {
+        "fr": "Kit officiel des auteurs de CVPR (dépôt public cvpr-org/author-kit).",
+        "en": "The official CVPR author kit (the public cvpr-org/author-kit repository)."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://github.com/cvpr-org/author-kit",
+      "year": 2026,
+      "pageLimit": {
+        "pages": 8,
+        "year": 2026,
+        "source": "https://cvpr.thecvf.com/Conferences/2026/AuthorGuidelines",
+        "note": {
+          "fr": "texte principal ; références et annexes à part, voir le site",
+          "en": "main text; references and appendices apart, see the site"
+        }
+      },
+      "download": {
+        "url": "https://github.com/cvpr-org/author-kit/archive/refs/tags/CVPR2026-v1%28latex%29.zip",
+        "format": "zip"
+      }
+    },
+    {
+      "id": "aaai",
+      "category": "conferences",
+      "name": {
+        "fr": "AAAI",
+        "en": "AAAI"
+      },
+      "publisher": "Association for the Advancement of Artificial Intelligence",
+      "description": {
+        "fr": "Kit officiel des auteurs d’AAAI, téléchargé depuis le site de la conférence.",
+        "en": "The official AAAI author kit, downloaded from the conference site."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "Selon le site officiel",
+        "redistributable": false
+      },
+      "officialPage": "https://aaai.org/conference/aaai/aaai-26/main-technical-track-call/",
+      "year": 2026,
+      "pageLimit": {
+        "pages": 7,
+        "year": 2026,
+        "source": "https://aaai.org/conference/aaai/aaai-26/main-technical-track-call/",
+        "note": {
+          "fr": "texte principal ; références et annexes à part, voir le site",
+          "en": "main text; references and appendices apart, see the site"
+        }
+      },
+      "download": {
+        "url": "https://aaai.org/wp-content/uploads/2025/07/AuthorKit26-1.zip",
+        "format": "zip",
+        "sizeBytes": 7024737,
+        "sha256": "d2844ec68a4a9396d749fcca5b5784809617b670863e8d4fecbfb00e444fc3af"
+      }
     },
     {
       "id": "thesis-minimal",
