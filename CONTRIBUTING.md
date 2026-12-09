@@ -64,6 +64,10 @@ You can try the build locally:
 TECTONIC=/path/to/tectonic scripts/compile_template.sh <id>   # writes build/check/<id>/ with the log and preview.png
 ```
 
+## 3. Share a template from Overdesk
+
+« Partager comme modèle » in the app publishes your template in your own public repository and opens the suggestion form for you. Tick the rights box and submit. After review a maintainer adds the label `approved` and a bot opens a pull request that links your repository, pinned to a commit. A later update of your repository reaches the gallery at the next monthly refresh, if it still compiles.
+
 ## What happens next
 
 On the pull request, CI validates the index and compiles every touched community template with Tectonic, then comments the result with a log excerpt; the page-1 preview is in the run artifact. A maintainer reviews the licence and the rights, the bilingual text and the result. After the merge, a release asset is published and the index is updated by the bot. Do not rewrite the bot's commits.

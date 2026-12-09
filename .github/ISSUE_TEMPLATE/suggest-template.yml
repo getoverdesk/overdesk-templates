@@ -33,6 +33,7 @@ body:
         - Conference paper (Article de conférence)
         - Thesis (Thèse)
         - Slides (Présentation)
+        - Poster (Affiche)
         - CV
         - Other (Autre)
     validations:
@@ -84,6 +85,20 @@ body:
       label: Page limit and year, if relevant (Limite de pages et année, si pertinent)
       description: Give the call for papers it comes from. (Indiquez l’appel à contributions d’où elle vient.)
       placeholder: "9 pages, 2026, https://…"
+    validations:
+      required: false
+  - type: textarea
+    id: description_en
+    attributes:
+      label: "Short description in English (optional)"
+      description: "One or two sentences for the gallery card. (Optional: we can write it.)"
+    validations:
+      required: false
+  - type: textarea
+    id: description_fr
+    attributes:
+      label: "Description courte en français (facultatif)"
+      description: "Une ou deux phrases pour la fiche de la galerie. (Facultatif : nous pouvons l’écrire.)"
     validations:
       required: false
   - type: textarea

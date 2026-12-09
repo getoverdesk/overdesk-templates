@@ -2,20 +2,27 @@
 # Compile one community template with Tectonic and render page 1 as a PNG.
 #   scripts/compile_template.sh <id> [outdir]
 # Env: TECTONIC (path to the binary, default: tectonic on PATH).
+#      TEMPLATE_DIR and MAIN_FILE (both): compile that folder instead of community/<id>/template
+#      (used by add_linked.py for a template that lives in someone else's repository).
 # Writes <outdir>/<id>/{compile.log,result.txt,main.pdf,preview.png}; exit 0 when it compiled.
 # Never builds in /tmp: the work folder lives under <outdir> (default: build/check).
 set -u
 id="${1:?usage: compile_template.sh <id> [outdir]}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-out="${2:-$root/build/check}/$id"
+out="$(realpath -m "${2:-$root/build/check}")/$id"
 tectonic="${TECTONIC:-tectonic}"
 src="$root/community/$id"
 
 rm -rf "$out"; mkdir -p "$out/work"
-if [ ! -f "$src/meta.json" ]; then echo "no such template: $id" | tee "$out/compile.log"; echo failed > "$out/result.txt"; exit 2; fi
-main="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["mainFile"])' "$src/meta.json")" || { echo "unreadable meta.json" >"$out/compile.log"; echo failed >"$out/result.txt"; exit 2; }
+if [ -n "${TEMPLATE_DIR:-}" ] && [ -n "${MAIN_FILE:-}" ]; then
+  tdir="$TEMPLATE_DIR"; main="$MAIN_FILE"
+elif [ ! -f "$src/meta.json" ]; then echo "no such template: $id" | tee "$out/compile.log"; echo failed > "$out/result.txt"; exit 2; fi
+if [ -z "${tdir:-}" ]; then
+  tdir="$src/template"
+  main="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["mainFile"])' "$src/meta.json")" || { echo "unreadable meta.json" >"$out/compile.log"; echo failed >"$out/result.txt"; exit 2; }
+fi
 
-mkdir -p "$out/work/_out"; cp -R "$src/template/." "$out/work/"
+mkdir -p "$out/work/_out"; cp -R "$tdir/." "$out/work/"
 status=0
 ( cd "$out/work" && timeout 600 "$tectonic" -X compile --keep-logs --outdir "$out/work/_out" "$main" ) >"$out/compile.log" 2>&1 || status=$?
 

@@ -12,11 +12,6 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  TECTONIC_VERSION: "0.17.0"
-  # sha256 of tectonic-<version>-x86_64-unknown-linux-musl.tar.gz from the official release page.
-  TECTONIC_SHA256: "8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7"
-
 jobs:
   index:
     name: Validate the index
@@ -64,23 +59,9 @@ jobs:
           echo "ids=${list# }" >> "$GITHUB_OUTPUT"
           echo "Templates to compile: ${list:-none}"
 
-      - name: Cache the Tectonic bundle
-        if: steps.ids.outputs.ids != ''
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/Tectonic
-          key: tectonic-bundle-${{ env.TECTONIC_VERSION }}
-
       - name: Install Tectonic (official release binary) and poppler
         if: steps.ids.outputs.ids != ''
-        run: |
-          mkdir -p "$RUNNER_TEMP/tectonic"
-          url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/tectonic.tar.gz" "$url"
-          echo "${TECTONIC_SHA256}  $RUNNER_TEMP/tectonic.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/tectonic.tar.gz" -C "$RUNNER_TEMP/tectonic"
-          echo "TECTONIC=$RUNNER_TEMP/tectonic/tectonic" >> "$GITHUB_ENV"
-          command -v pdftoppm >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+        uses: ./.github/actions/setup-tectonic
 
       - name: Compile and render page 1
         if: steps.ids.outputs.ids != ''

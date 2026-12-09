@@ -1,0 +1,177 @@
+name: Linked templates
+
+# A template that lives in its author's own public repository (made with « Partager comme modèle »).
+#  - issue labelled `approved` by a maintainer: add the entry, open a pull request, comment on the issue;
+#  - every month: re-pin the linked entries to their repositories' current head, in one pull request.
+# This flow uses pull requests, not direct commits: the content comes from outside, so a human looks at the diff.
+
+on:
+  issues:
+    types: [labeled]
+  schedule:
+    - cron: "0 5 1 * *" # the 1st of the month, 05:00 UTC
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Repository address to add (leave empty to run the monthly refresh)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: linked-index
+  cancel-in-progress: false
+
+jobs:
+  add:
+    name: Add the approved template
+    if: >-
+      (github.event_name == 'issues' && github.event.label.name == 'approved'
+       && contains(github.event.issue.labels.*.name, 'suggestion'))
+      || (github.event_name == 'workflow_dispatch' && inputs.repo != '')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - uses: ./.github/actions/setup-tectonic
+
+      - name: Find the repository address
+        id: link
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          INPUT_REPO: ${{ inputs.repo }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          link = os.environ.get("INPUT_REPO", "").strip()
+          if not link:
+              body = os.environ.get("ISSUE_BODY", "")
+              # the form renders each field as "### <label>" followed by its value
+              m = re.search(r"###\s+Link to the official page[^\n]*\n+([^\n]*)", body)
+              link = (m.group(1).strip() if m else "")
+          m = re.search(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+", link)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"link={m.group(0) if m else ''}\n")
+          PY
+
+      - name: Add the entry (download, validate, compile, preview)
+        id: add
+        if: steps.link.outputs.link != ''
+        env:
+          LINK: ${{ steps.link.outputs.link }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/add_linked.py "$LINK" --out build/linked
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.link.outputs.link != ''
+        with:
+          name: linked-preview
+          path: |
+            build/linked/result.json
+            build/linked/compile/*/preview.png
+            build/linked/compile/*/compile.log
+          if-no-files-found: ignore
+
+      - name: Open the pull request
+        id: pr
+        if: steps.add.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          id="$(python3 -c 'import json;print(json.load(open("build/linked/result.json"))["id"])')"
+          repo="$(python3 -c 'import json;print(json.load(open("build/linked/result.json"))["repo"])')"
+          sha="$(python3 -c 'import json;print(json.load(open("build/linked/result.json"))["sha"])')"
+          branch="linked/$id-${sha:0:7}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add index.json
+          git diff --cached --quiet && { echo "index.json unchanged"; exit 0; }
+          git commit -m "Add linked template $id"
+          git push --force origin "$branch"
+          body="Adds \`$id\` from $repo, pinned to commit \`${sha:0:7}\`. It validated and compiled with Tectonic; the page-1 preview is in the artifact \`linked-preview\` of [this run]($RUN_URL).
+
+          Reviewer: check the licence and the rights (the author's \`redistributable: true\` is their own statement), the bilingual text, and the preview.
+          ${ISSUE:+Closes #$ISSUE}"
+          url="$(gh pr list --head "$branch" --json url --jq '.[0].url')"
+          [ -n "$url" ] || url="$(gh pr create --base main --head "$branch" --title "Add linked template: $id" --body "$body")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the issue
+        if: always() && github.event_name == 'issues'
+        uses: actions/github-script@v7
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+          LINK: ${{ steps.link.outputs.link }}
+        with:
+          script: |
+            const fs = require('fs');
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let body;
+            if (!process.env.LINK) {
+              body = `Could not find a GitHub repository address in the "Link" field, so nothing was added. Add the template by hand (see CONTRIBUTING.md) or edit the issue and re-apply the label.`;
+            } else {
+              let r = {};
+              try { r = JSON.parse(fs.readFileSync('build/linked/result.json', 'utf8')); } catch (e) {}
+              if (r.status === 'ok' && process.env.PR_URL) {
+                body = `Validated and compiled. Pull request: ${process.env.PR_URL}. The page-1 preview is in the artifact \`linked-preview\` of [this run](${run}).`;
+              } else {
+                body = `The template could not be added:\n\n\`\`\`\n${(r.message || 'see the run log').slice(0, 3000)}\n\`\`\`\nSee [the run](${run}). Fix the repository, then remove and re-apply the \`approved\` label.`;
+              }
+            }
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+
+  refresh:
+    name: Monthly re-pin
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.repo == '')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - uses: ./.github/actions/setup-tectonic
+
+      - name: Re-pin the linked entries
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/add_linked.py --refresh --out build/refresh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refresh
+          path: |
+            build/refresh/refresh.md
+            build/refresh/compile/*/preview.png
+          if-no-files-found: ignore
+
+      - name: One pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git diff --quiet -- index.json && { echo "nothing to re-pin"; exit 0; }
+          branch="linked/refresh-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add index.json
+          git commit -m "Re-pin linked templates to their current head"
+          git push --force origin "$branch"
+          body="$(printf 'Monthly refresh of the linked community templates. Only versions that validate and still compile are re-pinned.\n\n%s\n\nPreviews: artifact `refresh` of [this run](%s).' "$(cat build/refresh/refresh.md)" "$RUN_URL")"
+          [ -n "$(gh pr list --head "$branch" --json url --jq '.[0].url')" ] || gh pr create --base main --head "$branch" --title "Re-pin linked templates ($(date -u +%Y-%m))" --body "$body"
