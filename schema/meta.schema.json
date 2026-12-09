@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/getoverdesk/overdesk-templates/main/schema/meta.schema.json",
+  "title": "community/<id>/meta.json",
+  "type": "object",
+  "required": ["name", "description", "author", "licence", "mainFile", "year", "tags"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "$ref": "#/$defs/localized" },
+    "description": { "$ref": "#/$defs/localized" },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": { "name": { "type": "string", "minLength": 1 }, "url": { "$ref": "#/$defs/https" } }
+    },
+    "licence": {
+      "type": "object",
+      "required": ["name", "redistributable"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "$ref": "#/$defs/https" },
+        "redistributable": { "const": true, "description": "A template hosted here must be free to redistribute." }
+      }
+    },
+    "mainFile": { "type": "string", "pattern": "^[^/\\\\][^\\\\]*\\.tex$", "description": "Path of the main .tex file inside template/." },
+    "year": { "type": "integer", "minimum": 1990, "maximum": 2100 },
+    "tags": { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+    "pageLimit": {
+      "type": "object",
+      "required": ["pages"],
+      "additionalProperties": false,
+      "properties": {
+        "pages": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "year": { "type": "integer" },
+        "source": { "$ref": "#/$defs/https" },
+        "note": { "$ref": "#/$defs/localized" }
+      }
+    }
+  },
+  "$defs": {
+    "https": { "type": "string", "pattern": "^https://[^\\s@\\\\]+$" },
+    "localized": {
+      "type": "object",
+      "required": ["fr", "en"],
+      "additionalProperties": false,
+      "properties": { "fr": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

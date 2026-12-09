@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "source": "overdesk",
+  "updated": "2026-12-09",
+  "entries": [
+    {
+      "id": "beamer",
+      "category": "talks",
+      "name": {
+        "fr": "Beamer",
+        "en": "Beamer"
+      },
+      "publisher": "CTAN",
+      "description": {
+        "fr": "Présentation à diapositives avec la classe beamer.",
+        "en": "A slide presentation with the beamer class."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://ctan.org/pkg/beamer",
+      "skeleton": "beamer"
+    },
+    {
+      "id": "letter",
+      "category": "other",
+      "name": {
+        "fr": "Lettre",
+        "en": "Letter"
+      },
+      "publisher": "CTAN",
+      "description": {
+        "fr": "Lettre formelle avec expéditeur, destinataire, objet et signature.",
+        "en": "A formal letter with addresses, subject line and signature."
+      },
+      "kind": "skeleton",
+      "licence": {
+        "name": "LPPL 1.3c",
+        "url": "https://www.latex-project.org/lppl/lppl-1-3c/",
+        "redistributable": true
+      },
+      "officialPage": "https://ctan.org/pkg/koma-script",
+      "skeleton": "letter",
+      "urlToCheck": true
+    }
+  ]
+}

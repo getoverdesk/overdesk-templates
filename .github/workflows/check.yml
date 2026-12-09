@@ -1,0 +1,132 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TECTONIC_VERSION: "0.17.0"
+  # sha256 of tectonic-<version>-x86_64-unknown-linux-musl.tar.gz from the official release page.
+  TECTONIC_SHA256: "8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7"
+
+jobs:
+  index:
+    name: Validate the index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Validate index.json and community metadata
+        run: python3 scripts/validate.py
+      - name: Scripts compile and the build runs (dry run)
+        run: |
+          python3 -I -m py_compile scripts/*.py
+          python3 scripts/build_community.py --dry-run
+
+  templates:
+    name: Compile the community templates that changed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the templates touched by this change
+        id: ids
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-$PUSH_BASE}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            ids="$(ls community 2>/dev/null || true)"
+          else
+            ids="$(git diff --name-only "$base" HEAD -- community scripts/compile_template.sh | awk -F/ '$1=="community" && NF>=3 {print $2}' | sort -u)"
+            # the compile script itself changed: recheck everything
+            if git diff --name-only "$base" HEAD -- scripts/compile_template.sh | grep -q .; then ids="$(ls community 2>/dev/null || true)"; fi
+          fi
+          list=""
+          for id in $ids; do [ -f "community/$id/meta.json" ] && list="$list $id"; done
+          echo "ids=${list# }" >> "$GITHUB_OUTPUT"
+          echo "Templates to compile: ${list:-none}"
+
+      - name: Cache the Tectonic bundle
+        if: steps.ids.outputs.ids != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-bundle-${{ env.TECTONIC_VERSION }}
+
+      - name: Install Tectonic (official release binary) and poppler
+        if: steps.ids.outputs.ids != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/tectonic"
+          url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/tectonic.tar.gz" "$url"
+          echo "${TECTONIC_SHA256}  $RUNNER_TEMP/tectonic.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/tectonic.tar.gz" -C "$RUNNER_TEMP/tectonic"
+          echo "TECTONIC=$RUNNER_TEMP/tectonic/tectonic" >> "$GITHUB_ENV"
+          command -v pdftoppm >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+
+      - name: Compile and render page 1
+        if: steps.ids.outputs.ids != ''
+        env:
+          IDS: ${{ steps.ids.outputs.ids }}
+        run: |
+          failed=0
+          for id in $IDS; do
+            scripts/compile_template.sh "$id" build/check || failed=1
+          done
+          echo "failed=$failed" >> "$GITHUB_ENV"
+
+      - name: Write the report
+        if: always()
+        run: |
+          python3 scripts/check_report.py build/check \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload previews, PDFs and logs
+        if: always() && steps.ids.outputs.ids != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-check
+          path: build/check
+          if-no-files-found: ignore
+
+      # Fork PRs get a read-only token: the comment is skipped there, the job summary above still has the report.
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('report.md', 'utf8');
+            const marker = '<!-- overdesk-templates-check -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find(c => c.body && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      - name: Fail when a template did not compile
+        if: env.failed == '1'
+        run: |
+          echo "At least one template did not compile. See the report above."
+          exit 1

@@ -1,0 +1,44 @@
+name: Broken link / Lien cassé
+description: A template does not download, or its page moved. (Un modèle ne se télécharge pas, ou sa page a changé.)
+title: "[Link] "
+labels: ["broken-link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or in French. (Vous pouvez écrire en français ou en anglais.)
+        A weekly check also looks at every address; this form is for what you saw in the app.
+        (Une vérification hebdomadaire contrôle aussi chaque adresse ; ce formulaire sert à ce que vous avez vu dans l’application.)
+  - type: input
+    id: entry
+    attributes:
+      label: Which template? (Quel modèle ?)
+      description: The name in the gallery, or its id in index.json. (Le nom dans la galerie, ou son id dans index.json.)
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What happened? (Que s’est-il passé ?)
+      options:
+        - The download failed (Le téléchargement a échoué)
+        - The official page does not open (La page officielle ne s’ouvre pas)
+        - I got a web page instead of the files (J’ai obtenu une page web au lieu des fichiers)
+        - The files are not what the card says (Les fichiers ne correspondent pas à la fiche)
+        - Other (Autre)
+    validations:
+      required: true
+  - type: input
+    id: newurl
+    attributes:
+      label: The new address, if you found it (La nouvelle adresse, si vous l’avez trouvée)
+      placeholder: "https://…"
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (Détails)
+      description: The message shown by the app, if any. (Le message affiché par l’application, le cas échéant.)
+    validations:
+      required: false

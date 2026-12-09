@@ -1,0 +1,72 @@
+name: Publish community templates
+
+# On every push to main that touches a community template: zip it, publish the zip as a GitHub
+# release asset (only when its content changed) and put the address and sha256 in index.json.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "community/**"
+      - "scripts/build_community.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write # releases and the index commit
+
+# One writer of index.json at a time (shared with mirror.yml); never cancel a run half way.
+concurrency:
+  group: index-update
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # The tip of main, not the pushed commit: a queued run must see the index commit of the previous one.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+
+      - name: Validate before publishing anything
+        run: python3 scripts/validate.py
+
+      - name: Build the zips and the new index entries
+        run: python3 scripts/build_community.py --out dist --write-index
+
+      - name: Publish the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > dist/releases.tsv
+          import json
+          for p in json.load(open("dist/plan.json")):
+              print("\t".join([p["tag"], p["id"], p["path"]]))
+          PY
+          while IFS=$'\t' read -r tag id path; do
+            [ -n "$tag" ] || continue
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --target "$(git rev-parse HEAD)" \
+                --title "Community template: $id" \
+                --notes "Built by CI from community/$id at $(git rev-parse --short=7 HEAD). The sha256 is in index.json."
+            fi
+            gh release upload "$tag" "$path" --clobber
+          done < dist/releases.tsv
+
+      - name: Check the updated index
+        run: python3 scripts/validate.py
+
+      - name: Commit index.json
+        run: |
+          if git diff --quiet -- index.json; then echo "index.json unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Update index for community templates [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

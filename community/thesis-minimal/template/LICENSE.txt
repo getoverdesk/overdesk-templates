@@ -1,0 +1,7 @@
+CC0 1.0 Universal (Public Domain Dedication)
+
+To the extent possible under law, the author has waived all copyright and
+related rights to this template. You can copy, modify and distribute it, even
+for commercial purposes, without asking permission.
+
+Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

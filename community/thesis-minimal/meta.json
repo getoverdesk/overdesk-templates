@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/meta.schema.json",
+  "name": { "fr": "Thèse minimale", "en": "Minimal thesis" },
+  "description": {
+    "fr": "Squelette de thèse sobre : résumé, table des matières, trois chapitres, annexe et bibliographie. Classe book, aucun paquet exotique.",
+    "en": "A clean thesis skeleton: abstract, table of contents, three chapters, appendix and bibliography. Book class, no exotic packages."
+  },
+  "author": { "name": "Overdesk", "url": "https://github.com/getoverdesk" },
+  "licence": { "name": "CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "redistributable": true },
+  "mainFile": "main.tex",
+  "year": 2026,
+  "tags": ["thesis", "book", "starter"]
+}
