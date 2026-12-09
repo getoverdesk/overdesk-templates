@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question about Overdesk (Poser une question sur Overdesk)
+    url: https://github.com/getoverdesk/overdesk/discussions
+    about: Questions and help belong in Discussions. (Les questions vont dans les Discussions.)
+  - name: Report a security problem (Signaler une faille de sécurité)
+    url: https://github.com/getoverdesk/overdesk/security/advisories/new
+    about: Report it privately, never in a public issue. (En privé, jamais dans un signalement public.)

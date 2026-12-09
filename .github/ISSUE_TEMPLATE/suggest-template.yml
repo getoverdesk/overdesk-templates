@@ -1,0 +1,102 @@
+name: Suggest a template / Proposer un modèle
+description: Suggest a LaTeX template for the gallery. (Proposer un modèle LaTeX pour la galerie.)
+title: "[Template] "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or in French. (Vous pouvez écrire en français ou en anglais.)
+
+        Overdesk lists official templates (journals, conferences, universities) and community templates.
+        Nothing is added without a check of its licence. (Rien n’est ajouté sans vérification de la licence.)
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you start (Avant de commencer)
+      options:
+        - label: "I looked at index.json and the open issues; this template is not listed yet. (J’ai regardé index.json et les signalements ouverts : ce modèle n’y est pas.)"
+          required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name of the template (Nom du modèle)
+      placeholder: "NeurIPS 2026, University of X thesis, …"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind (Type)
+      options:
+        - Journal article (Article de revue)
+        - Conference paper (Article de conférence)
+        - Thesis (Thèse)
+        - Slides (Présentation)
+        - CV
+        - Other (Autre)
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where is it? (Où se trouve-t-il ?)
+      description: "A link is best, because the official page stays the source of truth. (Un lien est préférable : la page officielle reste la référence.)"
+      options:
+        - I give a link (Je donne un lien)
+        - I attach a zip to this issue (Je joins un zip)
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the official page or archive (Lien vers la page officielle ou l’archive)
+      description: Leave empty if you attach a zip. (Laisser vide si vous joignez un zip.)
+      placeholder: "https://…"
+    validations:
+      required: false
+  - type: input
+    id: licence
+    attributes:
+      label: Licence (Licence)
+      description: The licence of the template files, as written by its authors, with a link if you have one. "Unknown" is a valid answer. (La licence des fichiers ; « inconnue » est une réponse valable.)
+      placeholder: "LPPL 1.3c, CC BY 4.0, MIT, CC0, unknown…"
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Who maintains it? (Qui le maintient ?)
+      description: The publisher, the venue, the university, or you. (L’éditeur, la conférence, l’université ou vous.)
+    validations:
+      required: true
+  - type: input
+    id: mainfile
+    attributes:
+      label: Main file (Fichier principal)
+      description: The .tex file to compile, if you know it. (Le fichier .tex à compiler, si vous le connaissez.)
+      placeholder: "main.tex"
+    validations:
+      required: false
+  - type: input
+    id: pagelimit
+    attributes:
+      label: Page limit and year, if relevant (Limite de pages et année, si pertinent)
+      description: Give the call for papers it comes from. (Indiquez l’appel à contributions d’où elle vient.)
+      placeholder: "9 pages, 2026, https://…"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (Autre chose ?)
+      description: Engine needed (XeLaTeX, pdfLaTeX), special packages, known problems. (Moteur nécessaire, paquets particuliers, problèmes connus.)
+    validations:
+      required: false
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights (Droits)
+      options:
+        - label: I have the right to share it, or it is published by its owner under a licence that allows it. (J’ai le droit de le partager, ou son propriétaire le publie sous une licence qui l’autorise.)
+          required: true

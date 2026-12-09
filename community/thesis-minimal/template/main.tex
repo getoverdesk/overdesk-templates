@@ -1,0 +1,38 @@
+% Minimal thesis skeleton for Overdesk. CC0 1.0: do whatever you like with it.
+% Compiles with Tectonic, XeLaTeX or pdfLaTeX. Only standard packages are used.
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{Title of the Thesis}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\chapter*{Abstract}
+Write a short summary of the question, the method and the main result.
+Keep it to one page.
+
+\tableofcontents
+
+\mainmatter
+\input{chapters/introduction}
+\input{chapters/method}
+\input{chapters/conclusion}
+
+\appendix
+\chapter{Supplementary material}
+Details that would slow the main text down go here.
+
+\backmatter
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
