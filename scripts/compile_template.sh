@@ -33,7 +33,11 @@ if [ "$status" -eq 0 ] && [ -f "$pdf" ]; then
   echo compiled >"$out/result.txt"
 else
   echo failed >"$out/result.txt"
+  status_code=$status
   status=1
+  echo "---- $id: Tectonic failed (exit $status_code), last lines of the log ----"
+  tail -n 40 "$out/compile.log"
+  echo "---- end of log ----"
 fi
 rm -rf "$out/work"
 echo "$id: $(cat "$out/result.txt")"
