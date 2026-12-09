@@ -1,6 +1,6 @@
 # overdesk-templates
 
-The template list behind the **Galerie de modèles** of [Overdesk](https://github.com/getoverdesk/overdesk), the free desktop LaTeX editor. The repository is private for now and will be made public.
+The template list behind the **template gallery** of [Overdesk](https://getoverdesk.com), the free desktop LaTeX editor. Anyone can suggest a template.
 
 ## What this repository is
 
