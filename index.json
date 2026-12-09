@@ -45,6 +45,43 @@
       "officialPage": "https://ctan.org/pkg/koma-script",
       "skeleton": "letter",
       "urlToCheck": true
+    },
+    {
+      "id": "thesis-minimal",
+      "category": "community",
+      "name": {
+        "fr": "Thèse minimale",
+        "en": "Minimal thesis"
+      },
+      "publisher": "Overdesk",
+      "description": {
+        "fr": "Squelette de thèse sobre : résumé, table des matières, trois chapitres, annexe et bibliographie. Classe book, aucun paquet exotique.",
+        "en": "A clean thesis skeleton: abstract, table of contents, three chapters, appendix and bibliography. Book class, no exotic packages."
+      },
+      "kind": "kit",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "redistributable": true
+      },
+      "officialPage": "https://github.com/getoverdesk/overdesk-templates/tree/main/community/thesis-minimal",
+      "year": 2026,
+      "author": {
+        "name": "Overdesk",
+        "url": "https://github.com/getoverdesk"
+      },
+      "tags": [
+        "thesis",
+        "book",
+        "starter"
+      ],
+      "download": {
+        "url": "https://github.com/getoverdesk/overdesk-templates/releases/download/community-thesis-minimal-cb65619/thesis-minimal.zip",
+        "format": "zip",
+        "sizeBytes": 2861,
+        "sha256": "7a2dd87d27fed78e690686829968968af3282636519f7ca54be7f7dafad60603",
+        "mainFile": "main.tex"
+      }
     }
   ]
 }
